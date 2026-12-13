@@ -31,3 +31,27 @@ function broken() {
 }
 
 // your code
+async function tryTimes(task, times) {
+  let lastError;
+
+    for(let i=0; i < times; i++) {
+      try {
+         return await task()
+        }
+      catch(e){
+         lastError=e;
+      }
+  }
+   throw lastError;
+}
+
+async function main() {
+  console.log(await tryTimes(unstable, 3));
+  try{
+    await tryTimes(broken, 3);
+  }
+  catch(e){
+    console.log("Error: " + e.message);
+  }
+}
+ main()

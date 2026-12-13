@@ -26,3 +26,25 @@ function loadData(shouldFail) {
 }
 
 // your code
+async function show(shouldFail) {
+  console.log("Loading...");
+
+  try{
+      const data = await loadData(shouldFail) ;
+      console.log(data);
+  }
+  catch(e){
+    console.log("Error:", e.message)
+     }
+  finally{
+    console.log("Finished")
+  }
+  
+}
+
+ async function run() {
+    await show(false);
+    await show(true);
+ }
+
+ run();

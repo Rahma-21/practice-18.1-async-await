@@ -18,3 +18,21 @@ function delay(ms, value) {
 }
 
 // your code
+async function main() {
+  console.log("Start")
+ 
+  const name = await delay(300, "Aisha")
+  console.log("Name:", name);
+
+  console.log(await delay(300, "Rahma"));
+
+  const age = await delay(500, 20)
+  console.log("age:", age)
+
+  console.log("End")
+
+  
+}
+
+main()
+console.log("After main()")

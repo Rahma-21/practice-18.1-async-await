@@ -18,3 +18,16 @@ function rounded(start) {
 }
 
 // your code
+async function loadAll() {
+ 
+ const result = await Promise.all([loadA(), loadB(), loadC()]);
+ return result;
+}
+
+async function main() {
+  const start = Date.now();
+  console.log((await loadAll()).join(", "));
+  console.log("Done in " + rounded(start) + " ms")
+  
+}
+main();
